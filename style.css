@@ -1,0 +1,379 @@
+/* =============================================
+   MIKU & TETO COUNTER — style.css
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =============================================
+   MIKU THEME — pale seafoam, deep teal
+   ============================================= */
+body.theme-miku {
+  --bg:              #f0f5f3;
+  --bg-grain:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  --surface:         #e5efec;
+  --surface-2:       #dae9e5;
+  --border:          rgba(30, 90, 75, 0.18);
+  --border-strong:   rgba(30, 90, 75, 0.35);
+  --accent:          #1d6b5a;
+  --accent-pale:     rgba(29, 107, 90, 0.08);
+  --accent-hl:       rgba(29, 107, 90, 0.15);
+  --text:            #1a2d28;
+  --text-muted:      #4e7a6d;
+  --text-dim:        #7aaa9c;
+  --tab-pip:         #1d6b5a;
+  --tab-other-pip:   #c05050;
+  --tab-other-text:  #c05050;
+  --tab-other-bg:    rgba(192, 80, 80, 0.06);
+}
+
+/* =============================================
+   TETO THEME — pale blush, deep rose
+   ============================================= */
+body.theme-teto {
+  --bg:              #f5f0f1;
+  --bg-grain:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  --surface:         #ede6e8;
+  --surface-2:       #e5dcdf;
+  --border:          rgba(100, 30, 45, 0.15);
+  --border-strong:   rgba(100, 30, 45, 0.30);
+  --accent:          #9e2d45;
+  --accent-pale:     rgba(158, 45, 69, 0.07);
+  --accent-hl:       rgba(158, 45, 69, 0.14);
+  --text:            #2a1820;
+  --text-muted:      #7a4a58;
+  --text-dim:        #b08a96;
+  --tab-pip:         #9e2d45;
+  --tab-other-pip:   #2a6e58;
+  --tab-other-text:  #2a6e58;
+  --tab-other-bg:    rgba(42, 110, 88, 0.06);
+}
+
+/* ── BASE ────────────────────────────────────── */
+body {
+  font-family: 'Space Mono', monospace;
+  background-color: var(--bg);
+  background-image: var(--bg-grain);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* ── TAB BAR ─────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0 1.5rem;
+  gap: 0;
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.tab {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  padding: 14px 24px 12px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-dim);
+  transition: color 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.tab.active {
+  color: var(--text);
+  border-bottom-color: var(--tab-pip);
+}
+
+.tab:not(.active) {
+  color: var(--tab-other-text);
+}
+
+.tab:not(.active):hover {
+  background: var(--tab-other-bg);
+}
+
+/* ── LAYOUT ──────────────────────────────────── */
+.wrap {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 5rem;
+}
+
+/* ── HEADER ──────────────────────────────────── */
+header {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.title-block {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  flex-wrap: wrap;
+  line-height: 1;
+}
+
+.title-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(72px, 16vw, 120px);
+  line-height: 0.88;
+  color: var(--accent);
+  letter-spacing: -1px;
+  transition: color 0.4s;
+  margin-right: 16px;
+}
+
+.title-full {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  transition: color 0.4s;
+}
+
+.sub {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-style: italic;
+  transition: color 0.4s;
+}
+
+/* ── TEXTAREA ────────────────────────────────── */
+textarea {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  padding: 14px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.75;
+  outline: none;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+textarea::placeholder {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+textarea:focus {
+  background: var(--surface-2);
+  border-color: var(--border);
+  border-left-color: var(--accent);
+}
+
+/* ── BUTTONS ─────────────────────────────────── */
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 2.5px;
+  padding: 9px 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+button:hover {
+  color: var(--text);
+  background: var(--accent-pale);
+  border-color: var(--accent);
+}
+
+button:active { opacity: 0.55; }
+
+#count-btn {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  transition: background 0.4s, color 0.15s, border-color 0.4s, opacity 0.15s;
+}
+
+#count-btn:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+/* ── RESULT ──────────────────────────────────── */
+.result {
+  margin-top: 2.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 2rem 2rem 1.5rem 2.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.result::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transition: background 0.4s;
+}
+
+.result-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 18vw, 140px);
+  line-height: 0.8;
+  color: var(--accent);
+  letter-spacing: -2px;
+  transition: color 0.4s;
+}
+
+.result-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-transform: uppercase;
+  transition: color 0.4s;
+}
+
+.result-breakdown {
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-dim);
+  margin-top: 16px;
+  letter-spacing: 0.08em;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  transition: color 0.4s, border-color 0.4s;
+}
+
+/* ── HIGHLIGHT SECTION ───────────────────────── */
+.highlight-section {
+  margin-top: 2rem;
+}
+
+.highlight-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.highlight-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  transition: color 0.4s;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: var(--text-dim);
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.4s;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.accent-dot  { background: var(--accent); transition: background 0.4s; }
+.unused-dot  { background: var(--border-strong); transition: background 0.4s; }
+
+.highlighted-text {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  padding: 14px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.85;
+  word-break: break-word;
+  color: var(--text-dim);
+  transition: background 0.4s, border-color 0.4s, color 0.4s;
+}
+
+.hl-used {
+  background: var(--accent-hl);
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0 1px;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ── FOOTER ──────────────────────────────────── */
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 9px;
+  color: var(--text-dim);
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.4s, border-color 0.4s;
+}
+
+footer a {
+  color: var(--text-dim);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+footer a:hover {
+  color: var(--text-muted);
+  border-bottom-color: var(--text-muted);
+}
+
+/* ── UTILITY ─────────────────────────────────── */
+.hidden { display: none; }

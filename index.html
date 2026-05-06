@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>miku & teto counter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-miku">
+
+  <!-- ── TAB SWITCHER ── -->
+  <div class="tab-bar">
+    <button class="tab active" id="tab-miku" onclick="switchTab('miku')">MIKU</button>
+    <button class="tab" id="tab-teto" onclick="switchTab('teto')">TETO</button>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ── HEADER ── -->
+    <header>
+      <div class="title-block">
+        <span class="title-name" id="title-name">MIKU</span>
+        <span class="title-full" id="title-full">HATSUNE MIKU</span>
+      </div>
+      <p class="sub" id="header-sub">how many times can you spell miku?</p>
+    </header>
+
+    <!-- ── INPUT ── -->
+    <textarea id="input-text" placeholder="paste your text here"></textarea>
+
+    <!-- ── BUTTONS ── -->
+    <div class="btn-row">
+      <button id="count-btn" onclick="countWords()">COUNT</button>
+      <button class="clear-btn" onclick="clearAll()">CLEAR</button>
+    </div>
+
+    <!-- ── RESULT ── -->
+    <div id="result" class="result hidden">
+      <div class="result-number" id="result-number">0</div>
+      <div class="result-label" id="result-label">TIMES</div>
+      <div class="result-breakdown" id="result-breakdown"></div>
+    </div>
+
+    <!-- ── HIGHLIGHT SECTION ── -->
+    <div id="highlight-section" class="highlight-section hidden">
+      <div class="highlight-bar">
+        <span class="highlight-label">highlighted</span>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot accent-dot"></div><span id="legend-name">miku</span></div>
+          <div class="legend-item"><div class="legend-dot unused-dot"></div>unused</div>
+        </div>
+      </div>
+      <div id="highlighted-text" class="highlighted-text"></div>
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+      <span>created by lace <3 </span>
+      <a href="https://github.com/rezefanboi" target="_blank">github</a>
+    </footer>
+
+  </div>
+
+  <script src="miku-count.js"></script>
+  <script src="teto-count.js"></script>
+  <script>
+
+    let activeTab = 'miku';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.body.className = 'theme-' + tab;
+      document.getElementById('tab-miku').classList.toggle('active', tab === 'miku');
+      document.getElementById('tab-teto').classList.toggle('active', tab === 'teto');
+
+      if (tab === 'miku') {
+        document.getElementById('title-name').textContent  = 'MIKU';
+        document.getElementById('title-full').textContent  = 'HATSUNE MIKU';
+        document.getElementById('header-sub').textContent  = 'how many times can you spell miku?';
+        document.getElementById('legend-name').textContent = 'miku';
+      } else {
+        document.getElementById('title-name').textContent  = 'TETO';
+        document.getElementById('title-full').textContent  = 'KASANE TETO';
+        document.getElementById('header-sub').textContent  = 'how many times can you spell teto?';
+        document.getElementById('legend-name').textContent = 'teto';
+      }
+      clearAll();
+    }
+
+    function getFreq(text) {
+      const freq = {};
+      for (let i = 0; i < 26; i++) freq[String.fromCharCode(97 + i)] = 0;
+      for (const ch of text.toLowerCase())
+        if (ch >= 'a' && ch <= 'z') freq[ch]++;
+      return freq;
+    }
+
+    function countWords() {
+      const raw = document.getElementById('input-text').value;
+      if (!raw.trim()) return;
+
+      const freq = getFreq(raw);
+      let count, breakdown, usedLetters;
+
+      if (activeTab === 'miku') {
+        count       = countMiku(freq);
+        breakdown   = 'm × ' + freq['m'] + '   i × ' + freq['i'] + '   k × ' + freq['k'] + '   u × ' + freq['u'];
+        usedLetters = ['m','i','k','u'];
+      } else {
+        count       = countTeto(freq);
+        breakdown   = 't × ' + freq['t'] + '   e × ' + freq['e'] + '   o × ' + freq['o'];
+        usedLetters = ['t','t','e','o'];
+      }
+
+      document.getElementById('result-number').textContent    = count;
+      document.getElementById('result-label').textContent     = count === 1 ? 'time' : 'times';
+      document.getElementById('result-breakdown').textContent = breakdown;
+      document.getElementById('result').classList.remove('hidden');
+
+      buildHighlight(raw, count, usedLetters);
+    }
+
+    function buildHighlight(raw, count, usedLetters) {
+      const letters = raw.split('');
+      const used    = new Array(letters.length).fill(false);
+
+      for (let round = 0; round < count; round++) {
+        let needed = [...usedLetters];
+        for (let i = 0; i < letters.length && needed.length > 0; i++) {
+          const idx = needed.indexOf(letters[i].toLowerCase());
+          if (!used[i] && idx !== -1) {
+            used[i] = true;
+            needed.splice(idx, 1);
+          }
+        }
+      }
+
+      let html = '';
+      for (let i = 0; i < letters.length; i++) {
+        const ch = letters[i];
+        if (ch === '\n') { html += '<br>'; continue; }
+        const e = ch.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        html += used[i]
+          ? '<span class="hl-used">' + e + '</span>'
+          : e;
+      }
+
+      document.getElementById('highlighted-text').innerHTML = html;
+      document.getElementById('highlight-section').classList.remove('hidden');
+    }
+
+    function clearAll() {
+      document.getElementById('input-text').value = '';
+      document.getElementById('result').classList.add('hidden');
+      document.getElementById('highlight-section').classList.add('hidden');
+    }
+
+  </script>
+</body>
+</html>
